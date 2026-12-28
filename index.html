@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mystery Number Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- The Main Game Card-->
+    <main class="game-card">
+        <header>
+            <h1>🗺️ Mystery Number Adventure</h1>
+            <p>A secret number guards the treasure. Can you find it?</p>
+        </header>
+        <!-- How to play -->
+        <section class="instructions">
+             <h2>How to Play</h2>
+             <ol>
+                <li>Choose a level.</li>
+                <li>Type a number and pressGuess!</li>
+                <li>Use the hints to find the number before your attempts run out.</li>
+             </ol>
+        </section>
+        <!--Level Buttons-->
+        <section class="levels">
+            <button type="button" class="level-button active" data-level="easy">Easy</button>
+            <button type="button" class="level-button" data-level="medium">Medium</button>
+            <button type="button" class="level-button" data-level="hard">Hard</button>
+        </section>
+        <!--Game Information-->
+        <section class="stats">
+            <p>Range: <span id="range">1 - 50</span></p>
+            <p>Attempts left: <span id="attempts">8</span></p>
+            <p>Score: <span id="score">0</span></p>
+        </section>
+        <!--Hints and results appear here-->
+        <p id="message" aria-live="polite">Enter your first guess!</p>
+        <!--Guess Input-->
+        <form id="guessForm" novalidate>
+            <label for="guessInput">Your guess</label>
+            <input type="number" id="guessInput" placeholder="Type a number">
+            <button type="submit" id="guessButton">Guess</button>
+        </form>
+        <!--Game Controls-->
+        <div class="controls">
+            <button type="button" id="restartButton">Restart</button>
+            <button type="button" id="playAgainButton" hidden>Play Again</button>
+        </div>
+    </main>
+    <!--level.js loads first because script.js uses its data-->
+    <script src="level.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+       
+
